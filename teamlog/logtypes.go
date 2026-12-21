@@ -3,7 +3,7 @@ package teamlog
 //go:generate stringer -type=LogType,LogLevel -output generated_logtypes_string.go
 
 /*
-#cgo CFLAGS: -I.
+#cgo CFLAGS: -I${SRCDIR}/../pluginsdk/include
 #include "teamlog/logtypes.h"
 */
 import "C"

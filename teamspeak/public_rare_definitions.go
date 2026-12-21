@@ -1,7 +1,7 @@
 package teamspeak
 
 /*
-#cgo CFLAGS: -I.
+#cgo CFLAGS: -I${SRCDIR}/../pluginsdk/include
 
 #include "teamspeak/public_rare_definitions.h"
 

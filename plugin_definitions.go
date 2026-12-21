@@ -1,7 +1,7 @@
 package ts3plugin
 
 /*
-#cgo CFLAGS: -I.
+#cgo CFLAGS: -I${SRCDIR}/pluginsdk/include
 
 #include <stdio.h> // uint types
 
