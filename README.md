@@ -9,12 +9,23 @@ automations.
 
 ## Requirements
 
-- Go 1.18 or newer (older versions have not been tested against).
+- Go, at the version `go.mod` declares or newer.
 - A working C compiler suite.
-- Your own unpacked copy of [the TeamSpeak3 Plugin SDK](https://github.com/TeamSpeak-Systems/ts3client-pluginsdk).
-    To download it just go to Releases, the version to target (26 is current latest) and then "Download ZIP" there.
-- Having the `include/` directory exported as part of environment variable
-    `CGO_CPPFLAGS` (e.g. `-I/path/to/your/sdk/copy/include/`).
+- The [TeamSpeak3 Plugin SDK](https://github.com/teamspeak/ts3client-pluginsdk) headers, fetched by:
+
+    ```sh
+    go generate ./gen_pluginsdk.go
+    ```
+
+    That unpacks the SDK the code targets into `pluginsdk/`, and the cgo directives find it
+    there. To build against an SDK copy in another place, export its `include/` directory in
+    `CGO_CPPFLAGS` (for example `-I/path/to/your/sdk/copy/include/`); those flags take
+    precedence over the fetched copy.
+
+## Building a plugin
+
+Each plugin directory has an `install.sh` that builds it with `-buildmode=c-shared` into
+`~/.ts3client/plugins/`. The TeamSpeak client only loads plugins built that way.
 
 ## License
 
