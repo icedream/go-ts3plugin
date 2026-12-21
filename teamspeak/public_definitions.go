@@ -18,6 +18,7 @@ const int define_TS3_MAX_SIZE_VIRTUALSERVER_WELCOMEMESSAGE = TS3_MAX_SIZE_VIRTUA
 const int define_TS3_MIN_SECONDS_CLIENTID_REUSE            = TS3_MIN_SECONDS_CLIENTID_REUSE;
 const int define_MAX_VARIABLES_EXPORT_COUNT                = MAX_VARIABLES_EXPORT_COUNT;
 const long long define_BANDWIDTH_LIMIT_UNLIMITED           = BANDWIDTH_LIMIT_UNLIMITED;
+const int define_TS3_SIZE_MYTSID                          = TS3_SIZE_MYTSID;
 const unsigned long define_SPEAKER_FRONT_LEFT              = SPEAKER_FRONT_LEFT;
 const unsigned long define_SPEAKER_FRONT_RIGHT             = SPEAKER_FRONT_RIGHT;
 const unsigned long define_SPEAKER_FRONT_CENTER            = SPEAKER_FRONT_CENTER;
@@ -393,6 +394,9 @@ const (
 	//SDK use, not used by teamspeak. Hash is provided by an outside source. A channel will use the security salt + other client data to calculate a hash, which must be the same as the one provided here.
 	ClientPropertySecurityHash = ClientProperty(C.CLIENT_SECURITY_HASH)
 
+	// internal use
+	ClientPropertyEncryptionCiphers = ClientProperty(C.CLIENT_ENCRYPTION_CIPHERS)
+
 	ClientPropertyEndMarker = ClientProperty(C.CLIENT_ENDMARKER)
 )
 
@@ -438,6 +442,8 @@ const (
 
 	//available and always up-to-date when connected
 	VirtualServerPropertyCodecEncryptionMode = VirtualServerProperty(C.VIRTUALSERVER_CODEC_ENCRYPTION_MODE)
+
+	VirtualServerPropertyEncryptionCiphers = VirtualServerProperty(C.VIRTUALSERVER_ENCRYPTION_CIPHERS)
 
 	VirtualServerPropertyEndMarker = VirtualServerProperty(C.VIRTUALSERVER_ENDMARKER)
 
@@ -800,6 +806,9 @@ var (
 var (
 	BandwidthLimitUnlimited = int64(C.define_BANDWIDTH_LIMIT_UNLIMITED)
 )
+
+/*define for the size of a MyTeamspeak ID*/
+var TS3_SIZE_MYTSID = int(C.define_TS3_SIZE_MYTSID)
 
 /*defines for speaker locations used by some sound callbacks*/
 var (

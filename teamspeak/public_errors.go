@@ -20,6 +20,8 @@ var ErrorNotImplemented = uint32(C.ERROR_not_implemented)
 var ErrorOkNoUpdate = uint32(C.ERROR_ok_no_update)
 var ErrorDontNotify = uint32(C.ERROR_dont_notify)
 var ErrorLibTimeLimitReached = uint32(C.ERROR_lib_time_limit_reached)
+var ErrorOutOfMemory = uint32(C.ERROR_out_of_memory)
+var ErrorCanceled = uint32(C.ERROR_canceled)
 
 //dunno
 var ErrorCommandNotFound = uint32(C.ERROR_command_not_found)
@@ -101,6 +103,7 @@ var ErrorWhisperTooManyTargets = uint32(C.ERROR_whisper_too_many_targets)
 var ErrorWhisperNoTargets = uint32(C.ERROR_whisper_no_targets)
 var ErrorConnectionIpProtocolMissing = uint32(C.ERROR_connection_ip_protocol_missing)
 var ErrorHandshakeFailed = uint32(C.ERROR_handshake_failed)
+var ErrorIllegalServerLicense = uint32(C.ERROR_illegal_server_license)
 
 //file transfer
 var ErrorFileInvalidName = uint32(C.ERROR_file_invalid_name)
