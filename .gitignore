@@ -1,0 +1,12 @@
+qt5/
+
+# fetched by go generate ./gen_pluginsdk.go
+pluginsdk/
+
+# separate repository checked out inside the plugins tree
+plugins/example/
+
+# go run ./generator/gen.go
+plugins/devices/generated_assets.go
+
+plugins/better-pulseaudio/better-pulseaudio
