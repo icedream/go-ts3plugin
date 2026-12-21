@@ -25,10 +25,19 @@ type TS3Functions struct {
 	nativeFunctions C.TS3Functions
 }
 
+// Strings and lists that the client library returns through an out-pointer are allocated by the
+// library, so they go back through its freeMemory and not through C.free.
+func (this *TS3Functions) freeClientMemory(p unsafe.Pointer) {
+	if p == nil {
+		return
+	}
+
+	C.freeMemory(this.nativeFunctions, p)
+}
+
 func (this *TS3Functions) GetClientLibVersion() (result string, errorCode uint32) {
-	// create buffer for teamspeak code to write to
-	cResult := (*C.char)(C.malloc(256))
-	defer C.free(unsafe.Pointer(cResult))
+	var cResult *C.char
+	defer func() { this.freeClientMemory(unsafe.Pointer(cResult)) }()
 
 	errorCode = uint32(C.getClientLibVersion(this.nativeFunctions, &cResult))
 	if errorCode == 0 {
@@ -67,9 +76,8 @@ func (this *TS3Functions) DestroyServerConnectionHandler(serverConnectionHandler
 }
 
 func (this *TS3Functions) GetErrorMessage(errorCode uint32) (result string, retErrorCode uint32) {
-	// create buffer for teamspeak code to write to
-	cResult := (*C.char)(C.malloc(2 * 1024))
-	defer C.free(unsafe.Pointer(cResult))
+	var cResult *C.char
+	defer func() { this.freeClientMemory(unsafe.Pointer(cResult)) }()
 
 	retErrorCode = uint32(C.getErrorMessage(this.nativeFunctions, C.uint(errorCode), &cResult))
 	if retErrorCode == teamspeak.ErrorOK {
@@ -305,9 +313,8 @@ func (this *TS3Functions) GetDefaultPlaybackDevice(modeID string) (result []stri
 }
 
 func (this *TS3Functions) GetDefaultPlayBackMode() (result string, retErrorCode uint32) {
-	// create buffer for teamspeak code to write to
-	cResult := (*C.char)(C.malloc(2 * 1024))
-	defer C.free(unsafe.Pointer(cResult))
+	var cResult *C.char
+	defer func() { this.freeClientMemory(unsafe.Pointer(cResult)) }()
 
 	retErrorCode = uint32(C.getDefaultPlayBackMode(this.nativeFunctions, &cResult))
 	if retErrorCode == teamspeak.ErrorOK {
@@ -352,9 +359,8 @@ func (this *TS3Functions) GetDefaultCaptureDevice(modeID string) (result []strin
 }
 
 func (this *TS3Functions) GetDefaultCaptureMode() (result string, retErrorCode uint32) {
-	// create buffer for teamspeak code to write to
-	cResult := (*C.char)(C.malloc(2 * 1024))
-	defer C.free(unsafe.Pointer(cResult))
+	var cResult *C.char
+	defer func() { this.freeClientMemory(unsafe.Pointer(cResult)) }()
 
 	retErrorCode = uint32(C.getDefaultCaptureMode(this.nativeFunctions, &cResult))
 	if retErrorCode == teamspeak.ErrorOK {
@@ -393,9 +399,8 @@ func (this *TS3Functions) OpenCaptureDevice(serverConnectionHandlerID uint64, mo
 }
 
 func (this *TS3Functions) GetCurrentPlaybackDeviceName(serverConnectionHandlerID uint64) (result string, isDefault bool, retErrorCode uint32) {
-	// create buffer for teamspeak code to write to
-	cResult := (*C.char)(C.malloc(2 * 1024))
-	defer C.free(unsafe.Pointer(cResult))
+	var cResult *C.char
+	defer func() { this.freeClientMemory(unsafe.Pointer(cResult)) }()
 
 	cIsDefault := C.int(0)
 
@@ -413,9 +418,8 @@ func (this *TS3Functions) GetCurrentPlaybackDeviceName(serverConnectionHandlerID
 }
 
 func (this *TS3Functions) GetCurrentPlayBackMode(serverConnectionHandlerID uint64) (result string, retErrorCode uint32) {
-	// create buffer for teamspeak code to write to
-	cResult := (*C.char)(C.malloc(2 * 1024))
-	defer C.free(unsafe.Pointer(cResult))
+	var cResult *C.char
+	defer func() { this.freeClientMemory(unsafe.Pointer(cResult)) }()
 
 	retErrorCode = uint32(C.getCurrentPlayBackMode(this.nativeFunctions,
 		C.uint64(serverConnectionHandlerID),
@@ -428,9 +432,8 @@ func (this *TS3Functions) GetCurrentPlayBackMode(serverConnectionHandlerID uint6
 }
 
 func (this *TS3Functions) GetCurrentCaptureDeviceName(serverConnectionHandlerID uint64) (result string, isDefault bool, retErrorCode uint32) {
-	// create buffer for teamspeak code to write to
-	cResult := (*C.char)(C.malloc(2 * 1024))
-	defer C.free(unsafe.Pointer(cResult))
+	var cResult *C.char
+	defer func() { this.freeClientMemory(unsafe.Pointer(cResult)) }()
 
 	cIsDefault := C.int(0)
 
@@ -448,9 +451,8 @@ func (this *TS3Functions) GetCurrentCaptureDeviceName(serverConnectionHandlerID 
 }
 
 func (this *TS3Functions) GetCurrentCaptureMode(serverConnectionHandlerID uint64) (result string, retErrorCode uint32) {
-	// create buffer for teamspeak code to write to
-	cResult := (*C.char)(C.malloc(2 * 1024))
-	defer C.free(unsafe.Pointer(cResult))
+	var cResult *C.char
+	defer func() { this.freeClientMemory(unsafe.Pointer(cResult)) }()
 
 	retErrorCode = uint32(C.getCurrentCaptureMode(this.nativeFunctions,
 		C.uint64(serverConnectionHandlerID),
@@ -587,9 +589,8 @@ func (this *TS3Functions) GetPreProcessorInfoValueFloat(serverConnectionHandlerI
 func (this *TS3Functions) GetPreProcessorConfigValue(serverConnectionHandlerID uint64, ident string) (result string, retErrorCode uint32) {
 	identC := C.CString(ident)
 
-	// create buffer for teamspeak code to write to
-	cResult := (*C.char)(C.malloc(2 * 1024))
-	defer C.free(unsafe.Pointer(cResult))
+	var cResult *C.char
+	defer func() { this.freeClientMemory(unsafe.Pointer(cResult)) }()
 
 	retErrorCode = uint32(C.getPreProcessorConfigValue(this.nativeFunctions,
 		C.uint64(serverConnectionHandlerID),
@@ -619,9 +620,8 @@ func (this *TS3Functions) SetPreProcessorConfigValue(serverConnectionHandlerID u
 func (this *TS3Functions) GetEncodeConfigValue(serverConnectionHandlerID uint64, ident string) (result string, retErrorCode uint32) {
 	identC := C.CString(ident)
 
-	// create buffer for teamspeak code to write to
-	cResult := (*C.char)(C.malloc(2 * 1024))
-	defer C.free(unsafe.Pointer(cResult))
+	var cResult *C.char
+	defer func() { this.freeClientMemory(unsafe.Pointer(cResult)) }()
 
 	retErrorCode = uint32(C.getEncodeConfigValue(this.nativeFunctions,
 		C.uint64(serverConnectionHandlerID),
