@@ -13,7 +13,6 @@ From public_errors_rare.h
 
 //client
 var (
-	ErrorClientInvalidPassword        = uint32(C.ERROR_client_invalid_password)
 	ErrorClientTooManyClonesConnected = uint32(C.ERROR_client_too_many_clones_connected)
 	ErrorClientIsOnline               = uint32(C.ERROR_client_is_online)
 )

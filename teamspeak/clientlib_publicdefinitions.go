@@ -2,12 +2,12 @@ package teamspeak
 
 /*
 #cgo CFLAGS: -I.
-#include "teamspeak/clientlib_publicdefinitions.h"
+#include "teamspeak/public_definitions.h"
 */
 import "C"
 
 /******************************************************************************
-From clientlib_publicdefinitions.h
+From public_definitions.h
 *******************************************************************************/
 
 type Visibility uint8

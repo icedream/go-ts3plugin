@@ -517,44 +517,6 @@ var (
 	ClientPropertyHardwareID = ClientPropertiesRare(C.CLIENT_HW_ID)
 )
 
-type ConnectionPropertiesRare uint8
-
-func (value ConnectionPropertiesRare) toC() C.enum_ConnectionPropertiesRare {
-	return C.enum_ConnectionPropertiesRare(value)
-}
-
-var (
-	ConnectionPropertyDummy_0 = ConnectionPropertiesRare(C.CONNECTION_DUMMY_0)
-
-	ConnectionPropertyDummy_1 = ConnectionPropertiesRare(C.CONNECTION_DUMMY_1)
-
-	ConnectionPropertyDummy_2 = ConnectionPropertiesRare(C.CONNECTION_DUMMY_2)
-
-	ConnectionPropertyDummy_3 = ConnectionPropertiesRare(C.CONNECTION_DUMMY_3)
-
-	ConnectionPropertyDummy_4 = ConnectionPropertiesRare(C.CONNECTION_DUMMY_4)
-
-	ConnectionPropertyDummy_5 = ConnectionPropertiesRare(C.CONNECTION_DUMMY_5)
-
-	ConnectionPropertyDummy_6 = ConnectionPropertiesRare(C.CONNECTION_DUMMY_6)
-
-	ConnectionPropertyDummy_7 = ConnectionPropertiesRare(C.CONNECTION_DUMMY_7)
-
-	ConnectionPropertyDummy_8 = ConnectionPropertiesRare(C.CONNECTION_DUMMY_8)
-
-	ConnectionPropertyDummy_9 = ConnectionPropertiesRare(C.CONNECTION_DUMMY_9)
-	//how many bytes per second are currently being sent by file transfers
-	ConnectionPropertyFileTransferBandwidthSent = ConnectionPropertiesRare(C.CONNECTION_FILETRANSFER_BANDWIDTH_SENT)
-	//how many bytes per second are currently being received by file transfers
-	ConnectionPropertyFileTransferBandwidthReceived = ConnectionPropertiesRare(C.CONNECTION_FILETRANSFER_BANDWIDTH_RECEIVED)
-	//how many bytes we received in total through file transfers
-	ConnectionPropertyFileTransferBytesReceivedTotal = ConnectionPropertiesRare(C.CONNECTION_FILETRANSFER_BYTES_RECEIVED_TOTAL)
-	//how many bytes we sent in total through file transfers
-	ConnectionPropertyFileTransferBytesSentTotal = ConnectionPropertiesRare(C.CONNECTION_FILETRANSFER_BYTES_SENT_TOTAL)
-
-	ConnectionPropertyEndMarkerRare = ConnectionPropertiesRare(C.CONNECTION_ENDMARKER_RARE)
-)
-
 type BBCodeTag uint32
 
 func (value BBCodeTag) toC() C.enum_BBCodeTags {

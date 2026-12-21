@@ -552,6 +552,38 @@ const (
 
 	ConnectionPropertyBandwidthReceivedLastMinuteTotal = ConnectionProperty(C.CONNECTION_BANDWIDTH_RECEIVED_LAST_MINUTE_TOTAL)
 
+	ConnectionPropertyDummy_0 = ConnectionProperty(C.CONNECTION_DUMMY_0)
+
+	ConnectionPropertyDummy_1 = ConnectionProperty(C.CONNECTION_DUMMY_1)
+
+	ConnectionPropertyDummy_2 = ConnectionProperty(C.CONNECTION_DUMMY_2)
+
+	ConnectionPropertyDummy_3 = ConnectionProperty(C.CONNECTION_DUMMY_3)
+
+	ConnectionPropertyDummy_4 = ConnectionProperty(C.CONNECTION_DUMMY_4)
+
+	ConnectionPropertyDummy_5 = ConnectionProperty(C.CONNECTION_DUMMY_5)
+
+	ConnectionPropertyDummy_6 = ConnectionProperty(C.CONNECTION_DUMMY_6)
+
+	ConnectionPropertyDummy_7 = ConnectionProperty(C.CONNECTION_DUMMY_7)
+
+	ConnectionPropertyDummy_8 = ConnectionProperty(C.CONNECTION_DUMMY_8)
+
+	ConnectionPropertyDummy_9 = ConnectionProperty(C.CONNECTION_DUMMY_9)
+
+	//how many bytes per second are currently being sent by file transfers
+	ConnectionPropertyFileTransferBandwidthSent = ConnectionProperty(C.CONNECTION_FILETRANSFER_BANDWIDTH_SENT)
+
+	//how many bytes per second are currently being received by file transfers
+	ConnectionPropertyFileTransferBandwidthReceived = ConnectionProperty(C.CONNECTION_FILETRANSFER_BANDWIDTH_RECEIVED)
+
+	//how many bytes we received in total through file transfers
+	ConnectionPropertyFileTransferBytesReceivedTotal = ConnectionProperty(C.CONNECTION_FILETRANSFER_BYTES_RECEIVED_TOTAL)
+
+	//how many bytes we sent in total through file transfers
+	ConnectionPropertyFileTransferBytesSentTotal = ConnectionProperty(C.CONNECTION_FILETRANSFER_BYTES_SENT_TOTAL)
+
 	ConnectionPropertyEndMarker = ConnectionProperty(C.CONNECTION_ENDMARKER)
 )
 
