@@ -771,3 +771,136 @@ func (this *TS3Functions) RequestSendChannelTextMsg(serverConnectionHandlerID ui
 
 	return
 }
+
+func (this *TS3Functions) SetServerVariableAsInt(serverConnectionHandlerID uint64, flag teamspeak.VirtualServerProperty, value int) (retErrorCode uint32) {
+	retErrorCode = uint32(C.setServerVariableAsInt(this.nativeFunctions,
+		C.uint64(serverConnectionHandlerID),
+		C.size_t(flag),
+		C.int(value),
+	))
+
+	return
+}
+
+func (this *TS3Functions) SetServerVariableAsUInt64(serverConnectionHandlerID uint64, flag teamspeak.VirtualServerProperty, value uint64) (retErrorCode uint32) {
+	retErrorCode = uint32(C.setServerVariableAsUInt64(this.nativeFunctions,
+		C.uint64(serverConnectionHandlerID),
+		C.size_t(flag),
+		C.uint64(value),
+	))
+
+	return
+}
+
+func (this *TS3Functions) SetServerVariableAsDouble(serverConnectionHandlerID uint64, flag teamspeak.VirtualServerProperty, value float64) (retErrorCode uint32) {
+	retErrorCode = uint32(C.setServerVariableAsDouble(this.nativeFunctions,
+		C.uint64(serverConnectionHandlerID),
+		C.size_t(flag),
+		C.double(value),
+	))
+
+	return
+}
+
+func (this *TS3Functions) SetServerVariableAsString(serverConnectionHandlerID uint64, flag teamspeak.VirtualServerProperty, value string) (retErrorCode uint32) {
+	valueC := C.CString(value)
+	defer C.free(unsafe.Pointer(valueC))
+
+	retErrorCode = uint32(C.setServerVariableAsString(this.nativeFunctions,
+		C.uint64(serverConnectionHandlerID),
+		C.size_t(flag),
+		valueC,
+	))
+
+	return
+}
+
+func (this *TS3Functions) FlushServerUpdates(serverConnectionHandlerID uint64, customErrorIdentifier string) (retErrorCode uint32) {
+	var customErrorIdentifierC *C.char
+	if len(customErrorIdentifier) > 0 {
+		customErrorIdentifierC = C.CString(customErrorIdentifier)
+	}
+
+	retErrorCode = uint32(C.flushServerUpdates(this.nativeFunctions,
+		C.uint64(serverConnectionHandlerID),
+		customErrorIdentifierC,
+	))
+
+	return
+}
+
+func (this *TS3Functions) GetServerGroupIDByName(serverConnectionHandlerID uint64, groupName string) (result uint32, retErrorCode uint32) {
+	groupNameC := C.CString(groupName)
+	defer C.free(unsafe.Pointer(groupNameC))
+
+	var cResult C.uint
+
+	retErrorCode = uint32(C.getServerGroupIDByName(this.nativeFunctions,
+		C.uint64(serverConnectionHandlerID),
+		groupNameC,
+		&cResult,
+	))
+	if retErrorCode == teamspeak.ErrorOK {
+		result = uint32(cResult)
+	}
+
+	return
+}
+
+func (this *TS3Functions) GetServerGroupNameByID(serverConnectionHandlerID uint64, groupID uint32) (result string, retErrorCode uint32) {
+	// This one writes into a buffer we own, unlike the getters that hand back a
+	// pointer the client library allocated.
+	maxLen := C.size_t(teamspeak.TS3_MAX_SIZE_GROUP_NAME) + 1
+
+	cResult := (*C.char)(C.malloc(maxLen))
+	defer C.free(unsafe.Pointer(cResult))
+
+	retErrorCode = uint32(C.getServerGroupNameByID(this.nativeFunctions,
+		C.uint64(serverConnectionHandlerID),
+		C.uint(groupID),
+		cResult,
+		maxLen,
+	))
+	if retErrorCode == teamspeak.ErrorOK {
+		result = C.GoString(cResult)
+	}
+
+	return
+}
+
+func (this *TS3Functions) GetChannelGroupIDByName(serverConnectionHandlerID uint64, groupName string) (result uint32, retErrorCode uint32) {
+	groupNameC := C.CString(groupName)
+	defer C.free(unsafe.Pointer(groupNameC))
+
+	var cResult C.uint
+
+	retErrorCode = uint32(C.getChannelGroupIDByName(this.nativeFunctions,
+		C.uint64(serverConnectionHandlerID),
+		groupNameC,
+		&cResult,
+	))
+	if retErrorCode == teamspeak.ErrorOK {
+		result = uint32(cResult)
+	}
+
+	return
+}
+
+func (this *TS3Functions) GetChannelGroupNameByID(serverConnectionHandlerID uint64, groupID uint32) (result string, retErrorCode uint32) {
+	maxLen := C.size_t(teamspeak.TS3_MAX_SIZE_GROUP_NAME) + 1
+
+	cResult := (*C.char)(C.malloc(maxLen))
+	defer C.free(unsafe.Pointer(cResult))
+
+	retErrorCode = uint32(C.getChannelGroupNameByID(this.nativeFunctions,
+		C.uint64(serverConnectionHandlerID),
+		C.uint(groupID),
+		cResult,
+		maxLen,
+	))
+	if retErrorCode == teamspeak.ErrorOK {
+		result = C.GoString(cResult)
+	}
+
+	return
+}
