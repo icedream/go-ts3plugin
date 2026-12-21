@@ -21,6 +21,7 @@ const unsigned int define_TS3_MAX_SIZE_OFFLINE_MESSAGE =  TS3_MAX_SIZE_OFFLINE_M
 const unsigned int define_TS3_MAX_SIZE_OFFLINE_MESSAGE_SUBJECT =  TS3_MAX_SIZE_OFFLINE_MESSAGE_SUBJECT;
 const unsigned int define_TS3_MAX_SIZE_PLUGIN_COMMAND =  TS3_MAX_SIZE_PLUGIN_COMMAND;
 const unsigned int define_TS3_MAX_SIZE_VIRTUALSERVER_HOSTBANNER_GFX_URL =  TS3_MAX_SIZE_VIRTUALSERVER_HOSTBANNER_GFX_URL;
+const unsigned int define_TS3_MAX_SIZE_USER_TAG =  TS3_MAX_SIZE_USER_TAG;
 
 */
 import "C"
@@ -67,6 +68,9 @@ var (
 
 	//limited length, measured in bytes (utf8 encoded)
 	TS3_MAX_SIZE_VIRTUALSERVER_HOSTBANNER_GFX_URL = uint(C.define_TS3_MAX_SIZE_VIRTUALSERVER_HOSTBANNER_GFX_URL)
+
+	//limited length, measured in characters
+	TS3_MAX_SIZE_USER_TAG = uint(C.define_TS3_MAX_SIZE_USER_TAG)
 )
 
 type GroupShowNameTreeMode uint8
@@ -207,7 +211,9 @@ var (
 	ServerInstancePropertyPermissionsVersion             = ServerInstancePropertiesRare(C.SERVERINSTANCE_PERMISSIONS_VERSION)
 	ServerInstancePropertyPendingConnectionsPerIP        = ServerInstancePropertiesRare(C.SERVERINSTANCE_PENDING_CONNECTIONS_PER_IP)
 	ServerInstancePropertyServerQueryMaxConnectionsPerIP = ServerInstancePropertiesRare(C.SERVERINSTANCE_SERVERQUERY_MAX_CONNECTIONS_PER_IP)
-	ServerInstancePropertyEndMarkerRare                  = ServerInstancePropertiesRare(C.SERVERINSTANCE_ENDMARKER_RARE)
+	//How many matrix homebase users this instance can have. -1 for no limit
+	ServerInstancePropertyMaxHomebases  = ServerInstancePropertiesRare(C.SERVERINSTANCE_MAX_HOMEBASES)
+	ServerInstancePropertyEndMarkerRare = ServerInstancePropertiesRare(C.SERVERINSTANCE_ENDMARKER_RARE)
 )
 
 type VirtualServerPropertiesRare uint8
@@ -238,8 +244,6 @@ var (
 	VirtualServerPropertyHostmessage = VirtualServerPropertiesRare(C.VIRTUALSERVER_HOSTMESSAGE)
 	//available when connected, not updated while connected
 	VirtualServerPropertyHostmessageMode = VirtualServerPropertiesRare(C.VIRTUALSERVER_HOSTMESSAGE_MODE)
-	//not available to clients, stores the folder used for file transfers
-	VirtualServerPropertyFilebase = VirtualServerPropertiesRare(C.VIRTUALSERVER_FILEBASE)
 	//the client permissions server group that a new client gets assigned
 	VirtualServerPropertyDefaultServerGroup = VirtualServerPropertiesRare(C.VIRTUALSERVER_DEFAULT_SERVER_GROUP)
 	//the channel permissions group that a new client gets assigned when joining a channel
@@ -248,10 +252,6 @@ var (
 	VirtualServerPropertyFlagPassword = VirtualServerPropertiesRare(C.VIRTUALSERVER_FLAG_PASSWORD)
 	//the channel permissions group that a client gets assigned when creating a channel
 	VirtualServerPropertyDefaultChannelAdminGroup = VirtualServerPropertiesRare(C.VIRTUALSERVER_DEFAULT_CHANNEL_ADMIN_GROUP)
-	//only available on request (=> requestServerVariables)
-	VirtualServerPropertyMaxDownloadTotalBandwidth = VirtualServerPropertiesRare(C.VIRTUALSERVER_MAX_DOWNLOAD_TOTAL_BANDWIDTH)
-	//only available on request (=> requestServerVariables)
-	VirtualServerPropertyMaxUploadTotalBandwidth = VirtualServerPropertiesRare(C.VIRTUALSERVER_MAX_UPLOAD_TOTAL_BANDWIDTH)
 	//available when connected, always up-to-date
 	VirtualServerPropertyHostbannerUrl = VirtualServerPropertiesRare(C.VIRTUALSERVER_HOSTBANNER_URL)
 	//available when connected, always up-to-date
@@ -319,8 +319,6 @@ var (
 	//only available on request (=> requestServerVariables)
 	VirtualServerPropertyLogServer = VirtualServerPropertiesRare(C.VIRTUALSERVER_LOG_SERVER)
 	//only available on request (=> requestServerVariables)
-	VirtualServerPropertyLogFileTransfer = VirtualServerPropertiesRare(C.VIRTUALSERVER_LOG_FILETRANSFER)
-	//only available on request (=> requestServerVariables)
 	VirtualServerPropertyMinClientVersion = VirtualServerPropertiesRare(C.VIRTUALSERVER_MIN_CLIENT_VERSION)
 	//available when connected, always up-to-date
 	VirtualServerPropertyNamePhonetic = VirtualServerPropertiesRare(C.VIRTUALSERVER_NAME_PHONETIC)
@@ -365,6 +363,27 @@ var (
 	//only available on request (=> requestServerVariables)
 	VirtualServerPropertyAntifloodPointsNeededPluginBlock = VirtualServerPropertiesRare(C.VIRTUALSERVER_ANTIFLOOD_POINTS_NEEDED_PLUGIN_BLOCK)
 
+	//available when connected, not updated while connected
+	VirtualServerPropertyCapabilityExtensions = VirtualServerPropertiesRare(C.VIRTUALSERVER_CAPABILITY_EXTENSIONS)
+	//Allowed filetransfer storage on this server (including chat attachments) in megabytes
+	VirtualServerPropertyStorageQuota = VirtualServerPropertiesRare(C.VIRTUALSERVER_STORAGE_QUOTA)
+	//internal use
+	VirtualServerPropertyWebRTCcertificate = VirtualServerPropertiesRare(C.VIRTUALSERVER_WEBRTC_CERTIFICATE)
+	//internal use
+	VirtualServerPropertyWebRTCprivateKey = VirtualServerPropertiesRare(C.VIRTUALSERVER_WEBRTC_PRIVATE_KEY)
+	//the uuid of the server (uuid v5 of VIRTUALSERVER_UNIQUE_IDENTIFIER)
+	VirtualServerPropertyUUID = VirtualServerPropertiesRare(C.VIRTUALSERVER_UUID)
+	//The domain which is responsible for this teamspeak server (which hosts its .well-known file)
+	VirtualServerPropertyAdministrativeDomain = VirtualServerPropertiesRare(C.VIRTUALSERVER_ADMINISTRATIVE_DOMAIN)
+	//The canonical name under which the server is reachable
+	VirtualServerPropertyCanonicalName = VirtualServerPropertiesRare(C.VIRTUALSERVER_CANONICAL_NAME)
+	//Only clients that have a valid mytsid can connect
+	VirtualServerPropertyMytsidConnectOnly = VirtualServerPropertiesRare(C.VIRTUALSERVER_MYTSID_CONNECT_ONLY)
+	//How many matrix homebases this virtual server supports. -1 = no limit
+	VirtualServerPropertyMaxHomebases = VirtualServerPropertiesRare(C.VIRTUALSERVER_MAX_HOMEBASES)
+	//Allowed filetransfer storage for homebase attachments in megabytes
+	VirtualServerPropertyHomebaseStorageQuota = VirtualServerPropertiesRare(C.VIRTUALSERVER_HOMEBASE_STORAGE_QUOTA)
+
 	VirtualServerPropertyEndMarkerRare = VirtualServerPropertiesRare(C.VIRTUALSERVER_ENDMARKER_RARE)
 )
 
@@ -408,6 +427,8 @@ var (
 	ChannelBannerMode = ChannelPropertiesRare(C.CHANNEL_BANNER_MODE)
 
 	ChannelPermissionHints = ChannelPropertiesRare(C.CHANNEL_PERMISSION_HINTS)
+	// Storage space that is allowed to be used by this channels files (in MiB)
+	ChannelStorageQuota = ChannelPropertiesRare(C.CHANNEL_STORAGE_QUOTA)
 
 	ChannelPropertyEndMarkerRare = ChannelPropertiesRare(C.CHANNEL_ENDMARKER_RARE)
 	//(for clientlibv2) expected delete time in monotonic clock seconds or 0 if nothing is expected
@@ -510,6 +531,8 @@ var (
 	ClientSignedBadges = ClientPropertiesRare(C.CLIENT_SIGNED_BADGES)
 
 	ClientPemrissionHints = ClientPropertiesRare(C.CLIENT_PERMISSION_HINTS)
+	//automatically up-to-date for any client "in view", stores public chat user tag
+	ClientUserTag = ClientPropertiesRare(C.CLIENT_USER_TAG)
 
 	ClientPropertyEndMarkerRare = ClientPropertiesRare(C.CLIENT_ENDMARKER_RARE)
 

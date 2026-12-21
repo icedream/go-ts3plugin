@@ -93,3 +93,22 @@ var (
 	ErrorVoipCannotAnswerInitiatedCall = uint32(C.ERROR_voip_cannot_answer_initiated_call)
 	ErrorVoipNotInitialized            = uint32(C.ERROR_voip_not_initialized)
 )
+
+//mytsid - client
+var (
+	ErrorMytsidNeeded = uint32(C.ERROR_mytsid_needed)
+)
+
+//api key
+var (
+	ErrorApikeyOutofscope  = uint32(C.ERROR_apikey_outofscope)
+	ErrorApikeyCryptoError = uint32(C.ERROR_apikey_crypto_error)
+	ErrorApikeyInvalid     = uint32(C.ERROR_apikey_invalid)
+	ErrorApikeyInvalidId   = uint32(C.ERROR_apikey_invalid_id)
+	ErrorApikeyMissing     = uint32(C.ERROR_apikey_missing)
+)
+
+//homebase
+var (
+	ErrorHomebaseNoSlotsAvailable = uint32(C.ERROR_homebase_no_slots_available)
+)

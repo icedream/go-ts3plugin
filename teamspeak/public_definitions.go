@@ -247,6 +247,19 @@ const (
 	ReasonClientdisconnectServerShutdown = ReasonIdentifier(C.REASON_CLIENTDISCONNECT_SERVER_SHUTDOWN)
 )
 
+type ProtocolEncryptionCipher uint8
+
+func (value ProtocolEncryptionCipher) toC() C.enum_Protocol_Encryption_Cipher {
+	return C.enum_Protocol_Encryption_Cipher(value)
+}
+
+const (
+	CipherAES128 = ProtocolEncryptionCipher(C.AES_128)
+	CipherAES256 = ProtocolEncryptionCipher(C.AES_256)
+
+	CipherEndMarker = ProtocolEncryptionCipher(C.PROTOCOL_ENCRYPTION_CIPHER_END_MARKER)
+)
+
 type ChannelProperty uint8
 
 func (value ChannelProperty) toC() C.enum_ChannelProperties {
@@ -304,6 +317,8 @@ const (
 
 	//How many seconds to wait before deleting this channel
 	ChannelPropertyDeleteDelay = ChannelProperty(C.CHANNEL_DELETE_DELAY)
+
+	ChannelPropertyUniqueIdentifier = ChannelProperty(C.CHANNEL_UNIQUE_IDENTIFIER)
 
 	ChannelPropertyEndMarker = ChannelProperty(C.CHANNEL_ENDMARKER)
 )
@@ -425,6 +440,15 @@ const (
 	VirtualServerPropertyCodecEncryptionMode = VirtualServerProperty(C.VIRTUALSERVER_CODEC_ENCRYPTION_MODE)
 
 	VirtualServerPropertyEndMarker = VirtualServerProperty(C.VIRTUALSERVER_ENDMARKER)
+
+	//the folder used for file transfers
+	VirtualServerPropertyFilebase = VirtualServerProperty(C.VIRTUALSERVER_FILEBASE)
+
+	VirtualServerPropertyMaxDownloadTotalBandwidth = VirtualServerProperty(C.VIRTUALSERVER_MAX_DOWNLOAD_TOTAL_BANDWIDTH)
+
+	VirtualServerPropertyMaxUploadTotalBandwidth = VirtualServerProperty(C.VIRTUALSERVER_MAX_UPLOAD_TOTAL_BANDWIDTH)
+
+	VirtualServerPropertyLogFileTransfer = VirtualServerProperty(C.VIRTUALSERVER_LOG_FILETRANSFER)
 )
 
 type ConnectionProperty uint8

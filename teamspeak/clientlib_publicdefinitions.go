@@ -43,4 +43,5 @@ const (
 	TestModeOff                 = LocalTestMode(C.TEST_MODE_OFF)
 	TestModeVoiceLocalOnly      = LocalTestMode(C.TEST_MODE_VOICE_LOCAL_ONLY)
 	TestModeVoiceLocalAndRemote = LocalTestMode(C.TEST_MODE_VOICE_LOCAL_AND_REMOTE)
+	TestModeTalkStatusChanges   = LocalTestMode(C.TEST_MODE_TALK_STATUS_CHANGES_ONLY)
 )

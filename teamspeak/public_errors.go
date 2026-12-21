@@ -100,6 +100,7 @@ var ErrorServerlibraryNotInitialised = uint32(C.ERROR_serverlibrary_not_initiali
 var ErrorWhisperTooManyTargets = uint32(C.ERROR_whisper_too_many_targets)
 var ErrorWhisperNoTargets = uint32(C.ERROR_whisper_no_targets)
 var ErrorConnectionIpProtocolMissing = uint32(C.ERROR_connection_ip_protocol_missing)
+var ErrorHandshakeFailed = uint32(C.ERROR_handshake_failed)
 
 //file transfer
 var ErrorFileInvalidName = uint32(C.ERROR_file_invalid_name)
@@ -126,6 +127,9 @@ var ErrorFileTransferServerQuotaExceeded = uint32(C.ERROR_file_transfer_server_q
 var ErrorFileTransferClientQuotaExceeded = uint32(C.ERROR_file_transfer_client_quota_exceeded)
 var ErrorFileTransferReset = uint32(C.ERROR_file_transfer_reset)
 var ErrorFileTransferLimitReached = uint32(C.ERROR_file_transfer_limit_reached)
+var ErrorFileInvalidStorageClass = uint32(C.ERROR_file_invalid_storage_class)
+var ErrorFileInvalidDimension = uint32(C.ERROR_file_invalid_dimension)
+var ErrorFileTransferChannelQuotaExceeded = uint32(C.ERROR_file_transfer_channel_quota_exceeded)
 
 //sound
 var ErrorSoundPreprocessorDisabled = uint32(C.ERROR_sound_preprocessor_disabled)
