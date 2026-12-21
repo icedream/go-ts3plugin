@@ -1106,6 +1106,12 @@ void getPluginPath(const struct TS3Functions funcs, char*  path, size_t  maxLen,
 	return funcs.getPluginPath(path, maxLen, pluginID);
 }
 
+// uint64 getCurrentServerConnectionHandlerID()
+uint64 getCurrentServerConnectionHandlerID(const struct TS3Functions funcs) {
+	
+	return funcs.getCurrentServerConnectionHandlerID();
+}
+
 // void printMessage(uint64  serverConnectionHandlerID, const char*  message, enum PluginMessageTarget  messageTarget)
 void printMessage(const struct TS3Functions funcs, uint64  serverConnectionHandlerID, const char*  message, enum PluginMessageTarget  messageTarget) {
 	
@@ -1190,6 +1196,12 @@ void setPluginMenuEnabled(const struct TS3Functions funcs, const char*  pluginID
 	return funcs.setPluginMenuEnabled(pluginID, menuID, enabled);
 }
 
+// void showHotkeySetup()
+void showHotkeySetup(const struct TS3Functions funcs) {
+	
+	return funcs.showHotkeySetup();
+}
+
 // void requestHotkeyInputDialog(const char*  pluginID, const char*  keyword, int  isDown, void*  qParentWindow)
 void requestHotkeyInputDialog(const struct TS3Functions funcs, const char*  pluginID, const char*  keyword, int  isDown, void*  qParentWindow) {
 	
@@ -1250,8 +1262,8 @@ unsigned int getClientNeededPermission(const struct TS3Functions funcs, uint64  
 	return funcs.getClientNeededPermission(serverConnectionHandlerID, permissionName, result);
 }
 
-// void notifyKeyEvent(const char * pluginID, const char * keyIdentifier, int  up_down)
-void notifyKeyEvent(const struct TS3Functions funcs, const char * pluginID, const char * keyIdentifier, int  up_down) {
+// void notifyKeyEvent(const char*  pluginID, const char*  keyIdentifier, int  up_down)
+void notifyKeyEvent(const struct TS3Functions funcs, const char*  pluginID, const char*  keyIdentifier, int  up_down) {
 	
 	return funcs.notifyKeyEvent(pluginID, keyIdentifier, up_down);
 }
@@ -1350,5 +1362,29 @@ unsigned int setServerVariableAsString(const struct TS3Functions funcs, uint64  
 unsigned int flushServerUpdates(const struct TS3Functions funcs, uint64  serverConnectionHandlerID, const char*  returnCode) {
 	
 	return funcs.flushServerUpdates(serverConnectionHandlerID, returnCode);
+}
+
+// unsigned int getServerGroupIDByName(uint64  serverConnectionHandlerID, const char*  groupName, unsigned int*  result)
+unsigned int getServerGroupIDByName(const struct TS3Functions funcs, uint64  serverConnectionHandlerID, const char*  groupName, unsigned int*  result) {
+	
+	return funcs.getServerGroupIDByName(serverConnectionHandlerID, groupName, result);
+}
+
+// unsigned int getServerGroupNameByID(uint64  scHandlerID, unsigned int  groupID, char*  result, size_t  max_len)
+unsigned int getServerGroupNameByID(const struct TS3Functions funcs, uint64  scHandlerID, unsigned int  groupID, char*  result, size_t  max_len) {
+	
+	return funcs.getServerGroupNameByID(scHandlerID, groupID, result, max_len);
+}
+
+// unsigned int getChannelGroupIDByName(uint64  serverConnectionHandlerID, const char*  groupName, unsigned int*  result)
+unsigned int getChannelGroupIDByName(const struct TS3Functions funcs, uint64  serverConnectionHandlerID, const char*  groupName, unsigned int*  result) {
+	
+	return funcs.getChannelGroupIDByName(serverConnectionHandlerID, groupName, result);
+}
+
+// unsigned int getChannelGroupNameByID(uint64  scHandlerID, unsigned int  groupID, char*  result, size_t  max_len)
+unsigned int getChannelGroupNameByID(const struct TS3Functions funcs, uint64  scHandlerID, unsigned int  groupID, char*  result, size_t  max_len) {
+	
+	return funcs.getChannelGroupNameByID(scHandlerID, groupID, result, max_len);
 }
 

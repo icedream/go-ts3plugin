@@ -21,7 +21,7 @@ typedef struct TS3Functions TS3Functions;
 
 {{ range $ }}
 // {{.ReturnType}} {{.Name}}({{.Parameters}})
-{{.ReturnType}} {{.Name}}(const struct TS3Functions funcs, {{.Parameters}}) {
+{{.ReturnType}} {{.Name}}(const struct TS3Functions funcs{{if .Parameters}}, {{.Parameters}}{{end}}) {
 	{{$delim:=""}}
 	return funcs.{{.Name}}({{.Parameters.Names}});
 }
@@ -30,7 +30,7 @@ typedef struct TS3Functions TS3Functions;
 
 var (
 	rxParam    = regexp.MustCompile(`^\s*(?P<type>.+?)(?P<name>[A-Za-z0-9_]+)\s*$`)
-	rxFunction = regexp.MustCompile(`\b(?P<returnType>(?:unsigned\s+)?(int|bool|char|byte|void|short|uint64))\s*\(\*(?P<name>[A-Za-z0-9_]+)\)\s*(?P<parameters>\((.+?[A-Za-z0-9_]+(,\s*|\)))*)\;`)
+	rxFunction = regexp.MustCompile(`\b(?P<returnType>(?:unsigned\s+)?(?:int|bool|char|byte|void|short|uint64))\s*\(\*(?P<name>[A-Za-z0-9_]+)\)\s*\((?P<parameters>[^;]*?)\)\s*;`)
 )
 
 type Function struct {
@@ -92,7 +92,7 @@ func main() {
 		name := string(submatches[namedCaptureGroupIndices["name"]])
 		returnType := string(submatches[namedCaptureGroupIndices["returnType"]])
 		parametersStr := submatches[namedCaptureGroupIndices["parameters"]]
-		parameters := strings.FieldsFunc(string(parametersStr[1:len(parametersStr)-1]), func(c rune) bool {
+		parameters := strings.FieldsFunc(string(parametersStr), func(c rune) bool {
 			return c == ','
 		})
 
@@ -101,6 +101,10 @@ func main() {
 		f.ReturnType = returnType
 		f.Parameters = Parameters{}
 		for _, p := range parameters {
+			p = strings.TrimSpace(p)
+			if p == "" || p == "void" {
+				continue
+			}
 			paramFields := rxParam.FindStringSubmatch(p)
 			if len(paramFields) < 3 {
 				panic("Param regex mismatch")
