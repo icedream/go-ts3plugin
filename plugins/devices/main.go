@@ -89,13 +89,13 @@ func startFeed() {
 				totalSamplesGenerate += sampleBuffers
 				logDebug("Generated samples: %d s", totalSamplesGenerate/sampleRate)
 
-				if errCode := ts3plugin.Functions().ProcessCustomCaptureData(customDeviceID, samples); errCode != teamspeak.ErrorOK {
+				if errCode := ts3plugin.Functions().ProcessCustomCaptureData(customDeviceID, samples, sampleBuffers); errCode != teamspeak.ErrorOK {
 					errCodeStr, _ := ts3plugin.Functions().GetErrorMessage(errCode)
 					logWarn("Failed to process custom capture data: %s", errCodeStr)
 				}
 
 				samples := make([]int16, 4096)
-				if errCode := ts3plugin.Functions().AcquireCustomPlaybackData(customDeviceID, samples); errCode == teamspeak.ErrorSoundNoData {
+				if errCode := ts3plugin.Functions().AcquireCustomPlaybackData(customDeviceID, samples, len(samples)/channels); errCode == teamspeak.ErrorSoundNoData {
 					continue // we got no data, just continue
 				} else if errCode != teamspeak.ErrorOK {
 					errCodeStr, _ := ts3plugin.Functions().GetErrorMessage(errCode)
