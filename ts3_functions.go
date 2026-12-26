@@ -725,6 +725,68 @@ func (this *TS3Functions) StartConnection(
 	return
 }
 
+func (this *TS3Functions) GuiConnect(
+	connectTab PluginConnectTab,
+	serverLabel string,
+	serverAddress string,
+	serverPassword string,
+	nickname string,
+	channel string,
+	channelPassword string,
+	captureProfile string,
+	playbackProfile string,
+	hotkeyProfile string,
+	soundProfile string,
+	userIdentity string,
+	oneTimeKey string,
+	phoneticName string,
+) (result uint64, errorCode uint32) {
+	values := []string{
+		serverLabel,
+		serverAddress,
+		serverPassword,
+		nickname,
+		channel,
+		channelPassword,
+		captureProfile,
+		playbackProfile,
+		hotkeyProfile,
+		soundProfile,
+		userIdentity,
+		oneTimeKey,
+		phoneticName,
+	}
+	cValues := make([]*C.char, len(values))
+	for i, value := range values {
+		cValues[i] = C.CString(value)
+		defer C.free(unsafe.Pointer(cValues[i]))
+	}
+
+	var cResult C.uint64
+	errorCode = uint32(C.guiConnect(this.nativeFunctions,
+		C.enum_PluginConnectTab(connectTab),
+		cValues[0],
+		cValues[1],
+		cValues[2],
+		cValues[3],
+		cValues[4],
+		cValues[5],
+		cValues[6],
+		cValues[7],
+		cValues[8],
+		cValues[9],
+		cValues[10],
+		cValues[11],
+		cValues[12],
+		&cResult,
+	))
+	if errorCode == teamspeak.ErrorOK {
+		result = uint64(cResult)
+	}
+
+	return
+}
+
 func (this *TS3Functions) StopConnection(
 	serverConnectionHandlerID uint64,
 	quitMessage string,
